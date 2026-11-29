@@ -1,0 +1,36 @@
+name: Testes
+
+# Roda em todo pull request: os testes e o pipeline inteiro com os dados que já estão no
+# repositório (sem consultar o Banco Central nem o USDA). Nada é gravado de volta.
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  testes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Baixar o repositório
+        uses: actions/checkout@v4
+
+      - name: Instalar o Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+
+      - name: Instalar as dependências
+        run: pip install -r requirements.txt pytest
+
+      - name: Testes
+        run: pytest -q tests
+
+      - name: Pipeline completo com os dados do repositório
+        run: python src/atualizar.py --sem-bcb --sem-usda
+
+      - name: O que a rodada mudaria
+        run: git status --short
