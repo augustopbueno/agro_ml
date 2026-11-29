@@ -51,9 +51,12 @@ agro_ml/
 │   ├── atualizacao_mensal.md     # resultado da última atualização + rascunho de post
 │   └── historico_previsoes.csv   # previsão de cada mês, para medir o erro depois
 ├── src/
-│   └── atualizar.py  # pipeline completo (BCB, CEPEA, features, modelos, figuras, README)
+│   └── atualizar.py  # pipeline completo (BCB, CEPEA, USDA, features, modelos, figuras, README)
+├── tests/
+│   └── test_atualizar.py  # leitura do CEPEA e uso do preço diário sem olhar o futuro
 ├── .github/workflows/
-│   └── atualizacao_mensal.yml
+│   ├── atualizacao_mensal.yml
+│   └── testes.yml    # testes e pipeline completo em cada pull request
 ├── requirements.txt
 └── README.md
 ```
@@ -175,7 +178,13 @@ Os contratos futuros de soja e milho (B3 e Chicago) trariam a expectativa do mer
 
 ## Stack
 
-Python, pandas, scikit-learn, Prophet, XGBoost, statsmodels, matplotlib, seaborn
+Python, pandas, scikit-learn, Prophet, XGBoost, statsmodels, matplotlib, seaborn, pytest, GitHub Actions
+
+---
+
+## Aviso
+
+As previsões são estimativas estatísticas, com margem de erro, feitas só com dados públicos. Não são recomendação de compra, venda ou investimento, e o preço que cada produtor recebe varia por praça, frete e prazo. Os dados do CEPEA/ESALQ seguem a licença CC BY-NC 4.0: uso não comercial, citando a fonte. Banco Central e USDA são dados públicos.
 
 ---
 
