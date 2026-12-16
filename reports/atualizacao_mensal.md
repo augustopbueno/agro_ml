@@ -1,6 +1,6 @@
 # Atualização mensal: CEPEA até 25/11/2026
 
-Gerado em 26/11/2026 pelo workflow `atualizacao_mensal`.
+Gerado em 16/12/2026 pelo workflow `atualizacao_mensal`.
 
 ## Dados
 
